@@ -97,6 +97,19 @@ the same static variables. It must also pass the [match] rules (`rules`); until 
 
 </details>
 <details>
+<summary><b>What is missing</b></summary>
+
+The map and the figures count the code that this project decompiles: 831,736 of the 952,016 bytes of code in the executable (87%). The rest isn't here:
+
+| What | Functions | Bytes | |
+|---|---|---|---|
+| Libraries that come with the tools: Sony's, the C library, GCC's | 563 | 100,840 | part of every PS2 game |
+| Without a name: the space between functions, and small pieces of the libraries |  | 19,440 |  |
+
+[`config/left_out.csv`](config/left_out.csv) names every function of it.
+
+</details>
+<details>
 <summary><b>The borrowed debug info</b></summary>
 
 `build/bin/borrow` writes a copy of an executable with another release's symbol table and debug records behind it, in which every address is the right one. Here it runs twice: the American release gets the Korean records, and this one gets the
