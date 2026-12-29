@@ -1,15 +1,46 @@
-# Super Bust-A-Move decompilation (Europe)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.svg">
+  <img src="docs/readme/banner-light.svg" alt="Super Bust-A-Move. Europe. It answers to the same names. With the share of its functions and code matched so far." width="100%">
+</picture>
 
-A byte-matching decompilation of **Super Bust-A-Move (Europe)**, PlayStation 2, SLES-50076. The game has no debug info. Its names, types and source files are those of the Korean release, [Super Puzzle Bobble](https://github.com/lemiur/super-puzzle-bobble-korea-decomp); its source is that of the [American release](https://github.com/lemiur/super-bust-a-move-usa-decomp), with what differs here.
+<div align="center">
+
+*A byte-matching decompilation of Super Bust-A-Move (Europe)*<br>
+*(PlayStation 2): C that the original compiler turns back*<br>
+*into the game's own instructions, function by function.*
+
+</div>
+
+<div align="center">
+
+<sub>[status](docs/status.svg) &nbsp;·&nbsp; [what the code revealed](NOTES.md) &nbsp;·&nbsp; [which C gives which code](docs/idioms.md) &nbsp;·&nbsp; [the source rules](AGENTS.md)</sub>
+
+</div>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/heading-how-it-works-dark.svg">
+  <img src="docs/readme/heading-how-it-works-light.svg" alt="How it works" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/how-it-works-dark.svg">
+  <img src="docs/readme/how-it-works-light.svg" alt="The source in src/ is compiled again with the original compiler and options, and compared with the original, function by function." width="100%">
+</picture>
+
+A byte-matching decompilation of **Super Bust-A-Move (Europe)**, PlayStation 2, SLES-50076. The game has no debug info. Its names, types and source files are those of the Korean release, [Super Puzzle Bobble](https://github.com/Byrgenwerth-Labs/super-puzzle-bobble-korea-decomp); its source is that of the [American release](https://github.com/Byrgenwerth-Labs/super-bust-a-move-usa-decomp), with what differs here.
 
 **Progress: all 945 functions** of the game's own code compile to the original's bytes, 831,736 of 831,736. `src/` has all 209 files: 52 with functions and 157 with data only.
 
 NOTES.md says what differs from the American release, how the names were carried over, and what is not certain.
 
-No executable, picture, sound or other file of the game is in this repository, and neither is a compiler. You need your own copies of the three games. The levels and texts that stand in the code are here, because the
-source doesn't match without them. They belong to their owners. This is an unofficial project, not connected with the game's developer or publishers.
+<a id="setup"></a>
 
-## Setup
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/heading-setup-dark.svg">
+  <img src="docs/readme/heading-setup-light.svg" alt="Setup" width="100%">
+</picture>
 
 1. Put three files in `orig/`: the disc's `SLES_500.76`, SHA-1 `7947f7ec50ab3de8c0b522c4dd0aab945651e710`; the American `SLUS_201.15`, SHA-1 `eafdef0236d521c1e763f764aa8deea1fe8699b3`; and `SLKA_150.43` of the Korean *Super Puzzle Bobble
    Collection*, Disc 1, SHA-1 `b3a499744ef18fef7f65086d1c8e29c9f0a35ac8`.
@@ -19,16 +50,12 @@ source doesn't match without them. They belong to their owners. This is an unoff
 
 You need Python 3.9 or later. `pip install capstone` adds instruction text to the listings.
 
-## The borrowed debug info
+<a id="working-on-a-function"></a>
 
-`build/bin/borrow` writes a copy of an executable with another release's symbol table and debug records behind it, in which every address is the right one. Here it runs twice: the American release gets the Korean records, and this one gets the
-American copy's. The two western releases are much closer to each other. All other tools read `orig/SLES_500.76.debug`. So a name, a type or a line that a tool shows is Korean evidence; the instructions and contents are European.
-
-- `config/borrow.csv`: sizes found by hand, against the American release. `config/usa/`: the same for the American one, against the Korean.
-- `config/renumbered.csv`: names whose number is another one here.
-- `python tools/gaps.py` prints data that stands behind a variable: a sign that a borrowed size is too small.
-
-## Working on a function
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/heading-working-dark.svg">
+  <img src="docs/readme/heading-working-light.svg" alt="Working on a function" width="100%">
+</picture>
 
 ```
 python tools/show.py initSlavePad                       # prototype, locals, original source lines and instructions with names
@@ -56,7 +83,32 @@ build/bin/rules                                         # check src/ against the
 A function counts as matched when its length and every instruction are identical, every address points at the same function, variable or constant as in the original, and it declares
 the same static variables. It must also pass the [match] rules (`rules`); until then it is MATCH-PENDING.
 
-## Compiler
+<table>
+<tr>
+<td>
+<details>
+<summary><b>The progress map</b></summary>
+
+<img src="docs/status.svg" alt="Progress map" width="780">
+
+<sub>Left: every function in address order; green is matched, yellow-green is open. Right: every source file, sized by its functions, filled from the bottom with its matched share. `python tools/status_chart.py` redraws it from `config/functions.csv` and `notes/open/`.</sub>
+
+<!-- status:figures -->945 of 945 functions matched (100%), 831,736 of 831,736 bytes (100%).
+
+</details>
+<details>
+<summary><b>The borrowed debug info</b></summary>
+
+`build/bin/borrow` writes a copy of an executable with another release's symbol table and debug records behind it, in which every address is the right one. Here it runs twice: the American release gets the Korean records, and this one gets the
+American copy's. The two western releases are much closer to each other. All other tools read `orig/SLES_500.76.debug`. So a name, a type or a line that a tool shows is Korean evidence; the instructions and contents are European.
+
+- `config/borrow.csv`: sizes found by hand, against the American release. `config/usa/`: the same for the American one, against the Korean.
+- `config/renumbered.csv`: names whose number is another one here.
+- `python tools/gaps.py` prints data that stands behind a variable: a sign that a borrowed size is too small.
+
+</details>
+<details>
+<summary><b>Compiler</b></summary>
 
 | | |
 |---|---|
@@ -65,7 +117,9 @@ the same static variables. It must also pass the [match] rules (`rules`); until 
 
 The same as for the Korean release, whose NOTES.md has the test of the other releases.
 
-## Layout
+</details>
+<details>
+<summary><b>Layout</b></summary>
 
 | Path | |
 |---|---|
@@ -78,15 +132,34 @@ The same as for the Korean release, whose NOTES.md has the test of the other rel
 | `notes/recorded-enums.txt` | the recorded names of the game's numbers, with the files that have them |
 | `NOTES.md`, `AGENTS.md` | what is known and open; the source rules |
 
-## Is the comparison to be trusted?
+</details>
+<details>
+<summary><b>Is the comparison to be trusted?</b></summary>
 
 `build/bin/mutate` plants a mistake in the matching functions and compares again. A round (2026-12-24) planted 661 mistakes that compile, and 3 of them still matched: `while (2)` for `while (1)`, twice, and a local array that is one
 longer, inside the same stack frame. All three give the same code. How far the borrowed names can be trusted is another question: see NOTES.md.
 
-The self-tests of the tools are in [Hard Hitter Tennis](https://github.com/lemiur/hard-hitter-tennis-decomp), where the tools come from.
+The self-tests of the tools are in [Hard Hitter Tennis](https://github.com/Byrgenwerth-Labs/hard-hitter-tennis-decomp), where the tools come from.
 
-## Not done yet
+</details>
+<details>
+<summary><b>Not done yet</b></summary>
 
 - The game was never run for this project. What the comments say about it comes from reading the code.
 - There is no link step: functions are compared one by one, and no complete executable is built.
 - The names are Korean evidence. Where the European code differs, a name could mean something else.
+
+</details>
+<details>
+<summary><b>Disclaimer</b></summary>
+
+No executable, picture, sound or other file of the game is in this repository, and neither is a compiler. You need your own copies of the three games. The levels and texts that stand in the code are here, because the
+source doesn't match without them. They belong to their owners. This is an unofficial project, not connected with the game's developer or publishers.
+
+Rights holders who have a concern about this repository can write to the e-mail address on
+[the organization's GitHub profile](https://github.com/Byrgenwerth-Labs).
+
+</details>
+</td>
+</tr>
+</table>
